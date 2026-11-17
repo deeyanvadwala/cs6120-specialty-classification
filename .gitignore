@@ -1,0 +1,23 @@
+# Data (download it yourself from Kaggle; don't commit it)
+mtsamples.csv
+data/
+
+# Model checkpoints and large outputs
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+outputs/
+wandb/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
