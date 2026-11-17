@@ -31,7 +31,7 @@ NOTE_TYPE_LABELS = [
 ]
 # Optional: other labels you decide to drop (e.g. "Surgery", which overlaps
 # with many surgical specialties). Leave empty to keep them.
-EXTRA_DROP_LABELS = []
+EXTRA_DROP_LABELS = ["Surgery", "Radiology"]
 MIN_NOTES_PER_CLASS = 50          # drop specialties with fewer notes than this
 DROP_CONFLICTING_DUPLICATES = True  # same text, different labels -> drop all copies
 SPLIT = (0.70, 0.15, 0.15)
@@ -59,6 +59,11 @@ def main():
     # 1. Remove empty notes
     df = df[df["text"] != ""]
     log(f"After removing empty notes: {len(df)}")
+
+    # 1b. Remove very short notes
+    MIN_WORDS = 20
+    df = df[df["text"].str.split().str.len() >= MIN_WORDS]
+    log(f"After removing notes under {MIN_WORDS} words: {len(df)}")
 
     # 2. Drop note-type and extra labels
     drop = set(NOTE_TYPE_LABELS) | set(EXTRA_DROP_LABELS)
