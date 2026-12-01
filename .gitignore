@@ -1,6 +1,6 @@
-# Data (download it yourself from Kaggle; don't commit it)
+# Raw Kaggle file (download it yourself, see README).
+# The cleaned split in data/ IS committed so both of us use identical files.
 mtsamples.csv
-data/
 
 # Model checkpoints and large outputs
 checkpoints/

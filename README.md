@@ -19,7 +19,7 @@ and save it as `mtsamples.csv` in the project folder.
 ## How to run (in order)
 ```bash
 python explore.py --data mtsamples.csv
-python clean_and_split.py --data mtsamples.csv --out data
+python clean_and_split.py --data mtsamples.csv --out data   # see DATA.md
 python baseline.py
 python evaluate.py --preds results/tfidf_preds.csv --name tfidf
 # train_bert.py and train_qwen_lora.py: to be added

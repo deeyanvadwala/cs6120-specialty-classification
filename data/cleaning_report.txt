@@ -1,0 +1,27 @@
+1. Raw data: 4999 rows, 40 labels
+2. After removing empty notes: 4966
+   After removing notes under 20 words: 4906
+3. After dropping note-type labels + ['Surgery', 'Radiology']: 2614
+4. Removed 1 same-label duplicates -> 2613
+5. Dropped 21 specialties with < 50 unique notes:
+   Allergy / Immunology, Autopsy, Bariatrics, Chiropractic, Cosmetic / Plastic Surgery, Dentistry, Dermatology, Diets and Nutritions, Endocrinology, Hospice - Palliative Care, Lab Medicine - Pathology, Nephrology, Neurosurgery, Pain Management, Pediatrics - Neonatal, Physical Medicine - Rehab, Podiatry, Psychiatry / Psychology, Rheumatology, Sleep Medicine, Speech - Language
+6. Removed 225 rows whose text was filed under 2+ kept specialties
+
+Final: 1763 notes, 10 specialties
+Note length (words): median 408, mean 472, max 2494; 54% likely exceed 512 BERT tokens
+
+7. Split sizes -> train: 1234, val: 264, test: 265
+
+Notes per specialty and split:
+                            train  val  test  total
+label                                              
+Cardiovascular / Pulmonary    240   51    52    343
+Orthopedic                    215   46    47    308
+General Medicine              156   33    34    223
+Gastroenterology              140   30    30    200
+Neurology                     124   27    27    178
+Urology                       101   22    21    144
+Obstetrics / Gynecology        99   21    21    141
+ENT - Otolaryngology           62   13    13     88
+Ophthalmology                  56   12    12     80
+Hematology - Oncology          41    9     8     58
