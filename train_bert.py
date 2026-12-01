@@ -5,6 +5,7 @@ predicts data/test.csv and saves results/<run_name>_preds.csv for evaluate.py.
 
     python train_bert.py --quick     (small test run)
     python train_bert.py
+    python train_bert.py --truncation head_tail --run_name bert_headtail
 """
 import argparse
 import json
@@ -31,10 +32,29 @@ def set_seed(seed):
     torch.cuda.manual_seed_all(seed)
 
 
+def head_tail_encode(texts, tokenizer, max_len, head_tokens):
+    # keep the start and the end of long notes and drop the middle
+    # (head 128 + tail 382 worked best in Sun et al. 2019)
+    keep = max_len - 2  # room for [CLS] and [SEP]
+    encodings = {"input_ids": [], "token_type_ids": [], "attention_mask": []}
+    for text in texts:
+        ids = tokenizer(text, add_special_tokens=False)["input_ids"]
+        if len(ids) > keep:
+            ids = ids[:head_tokens] + ids[-(keep - head_tokens):]
+        ids = [tokenizer.cls_token_id] + ids + [tokenizer.sep_token_id]
+        encodings["input_ids"].append(ids)
+        encodings["token_type_ids"].append([0] * len(ids))
+        encodings["attention_mask"].append([1] * len(ids))
+    return encodings
+
+
 class NotesDataset(Dataset):
-    def __init__(self, texts, label_ids, tokenizer, max_len):
-        # notes longer than max_len get cut off
-        self.encodings = tokenizer(texts, truncation=True, max_length=max_len)
+    def __init__(self, texts, label_ids, tokenizer, max_len, truncation="head", head_tokens=128):
+        if truncation == "head":
+            # notes longer than max_len get cut off at the end
+            self.encodings = tokenizer(texts, truncation=True, max_length=max_len)
+        else:
+            self.encodings = head_tail_encode(texts, tokenizer, max_len, head_tokens)
         self.label_ids = label_ids
 
     def __len__(self):
@@ -96,6 +116,8 @@ def main():
     parser.add_argument("--model_name", default="emilyalsentzer/Bio_ClinicalBERT")
     parser.add_argument("--data_dir", default="data")
     parser.add_argument("--max_len", type=int, default=512)
+    parser.add_argument("--truncation", default="head", choices=["head", "head_tail"])
+    parser.add_argument("--head_tokens", type=int, default=128)
     parser.add_argument("--batch_size", type=int, default=8)
     parser.add_argument("--lr", type=float, default=2e-5)
     parser.add_argument("--epochs", type=int, default=5)
@@ -131,7 +153,7 @@ def main():
     def build(df):
         texts = df["text"].astype(str).tolist()
         label_ids = df["label"].map(label2id).tolist()
-        return NotesDataset(texts, label_ids, tokenizer, args.max_len)
+        return NotesDataset(texts, label_ids, tokenizer, args.max_len, args.truncation, args.head_tokens)
 
     train_set = build(train_df)
     val_set = build(val_df)
