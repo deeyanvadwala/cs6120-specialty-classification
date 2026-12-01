@@ -1,0 +1,7 @@
+{
+  "model": "tfidf",
+  "n_test": 265,
+  "accuracy": 0.8377,
+  "macro_f1": 0.821,
+  "invalid_predictions": 0
+}
