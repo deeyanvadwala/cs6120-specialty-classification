@@ -1,0 +1,7 @@
+{
+  "model": "bert_headtail",
+  "n_test": 265,
+  "accuracy": 0.9208,
+  "macro_f1": 0.9195,
+  "invalid_predictions": 0
+}
