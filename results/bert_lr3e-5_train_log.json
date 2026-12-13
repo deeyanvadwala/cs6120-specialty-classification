@@ -1,0 +1,50 @@
+{
+  "settings": {
+    "model_name": "emilyalsentzer/Bio_ClinicalBERT",
+    "data_dir": "data",
+    "max_len": 512,
+    "truncation": "head",
+    "head_tokens": 128,
+    "batch_size": 8,
+    "lr": 3e-05,
+    "epochs": 5,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "seed": 42,
+    "run_name": "bert_lr3e-5",
+    "quick": false
+  },
+  "best_epoch": 4,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.697,
+      "val_accuracy": 0.803,
+      "val_macro_f1": 0.7165
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4996,
+      "val_accuracy": 0.8902,
+      "val_macro_f1": 0.8784
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2262,
+      "val_accuracy": 0.8788,
+      "val_macro_f1": 0.872
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0925,
+      "val_accuracy": 0.9053,
+      "val_macro_f1": 0.8941
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0478,
+      "val_accuracy": 0.8939,
+      "val_macro_f1": 0.8902
+    }
+  ]
+}

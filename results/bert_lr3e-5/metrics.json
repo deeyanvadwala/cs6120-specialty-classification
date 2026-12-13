@@ -1,0 +1,7 @@
+{
+  "model": "bert_lr3e-5",
+  "n_test": 265,
+  "accuracy": 0.8792,
+  "macro_f1": 0.8728,
+  "invalid_predictions": 0
+}
