@@ -1,0 +1,11 @@
+,precision,recall,f1-score,support
+Cardiovascular / Pulmonary,0.906,0.923,0.914,52.0
+ENT - Otolaryngology,0.929,1.0,0.963,13.0
+Gastroenterology,0.967,0.967,0.967,30.0
+General Medicine,0.893,0.735,0.806,34.0
+Hematology - Oncology,0.857,0.75,0.8,8.0
+Neurology,0.889,0.889,0.889,27.0
+Obstetrics / Gynecology,0.913,1.0,0.955,21.0
+Ophthalmology,0.8,1.0,0.889,12.0
+Orthopedic,1.0,1.0,1.0,47.0
+Urology,1.0,1.0,1.0,21.0

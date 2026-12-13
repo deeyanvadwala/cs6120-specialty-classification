@@ -80,7 +80,7 @@ def main():
     # loaded in fp32 because the grad scaler can't handle fp16 weights;
     # the forward pass still runs in fp16 through autocast
     model = AutoModelForSequenceClassification.from_pretrained(
-        args.model_name, num_labels=len(labels), torch_dtype=torch.float32)
+        args.model_name, num_labels=len(labels), dtype=torch.float32)
     # Qwen predicts from the last non-padding token, so it needs to know the pad id
     model.config.pad_token_id = tokenizer.pad_token_id
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
