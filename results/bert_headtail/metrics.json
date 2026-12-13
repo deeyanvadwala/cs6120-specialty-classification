@@ -2,6 +2,14 @@
   "model": "bert_headtail",
   "n_test": 265,
   "accuracy": 0.9208,
+  "accuracy_95ci": [
+    0.883,
+    0.9547
+  ],
   "macro_f1": 0.9195,
+  "macro_f1_95ci": [
+    0.875,
+    0.9549
+  ],
   "invalid_predictions": 0
 }

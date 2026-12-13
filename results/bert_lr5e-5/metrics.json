@@ -2,6 +2,14 @@
   "model": "bert_lr5e-5",
   "n_test": 265,
   "accuracy": 0.9094,
+  "accuracy_95ci": [
+    0.8755,
+    0.9434
+  ],
   "macro_f1": 0.9067,
+  "macro_f1_95ci": [
+    0.8609,
+    0.94
+  ],
   "invalid_predictions": 0
 }

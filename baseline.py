@@ -25,4 +25,4 @@ print(f"val macro-F1: {f1_score(val['label'], val_pred, average='macro'):.4f}")
 
 os.makedirs("results", exist_ok=True)
 test["pred"] = model.predict(vectorizer.transform(test["text"]))
-test[["label", "pred"]].to_csv("results/tfidf_preds.csv", index=False)
+test[["id", "label", "pred"]].to_csv("results/tfidf_preds.csv", index=False)

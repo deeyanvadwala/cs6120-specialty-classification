@@ -1,0 +1,34 @@
+true,pred,tfidf,bert,qwen,total
+Cardiovascular / Pulmonary,General Medicine,8,4,3,15
+General Medicine,Neurology,1,4,3,8
+Hematology - Oncology,Cardiovascular / Pulmonary,3,2,2,7
+Neurology,General Medicine,5,0,0,5
+General Medicine,Cardiovascular / Pulmonary,1,1,2,4
+Obstetrics / Gynecology,General Medicine,3,1,0,4
+General Medicine,Gastroenterology,0,2,1,3
+Gastroenterology,Obstetrics / Gynecology,1,1,1,3
+ENT - Otolaryngology,General Medicine,3,0,0,3
+Neurology,Orthopedic,1,2,0,3
+Orthopedic,General Medicine,3,0,0,3
+Orthopedic,Neurology,1,1,0,2
+Neurology,Ophthalmology,0,0,2,2
+Neurology,Cardiovascular / Pulmonary,1,0,1,2
+General Medicine,Orthopedic,0,2,0,2
+General Medicine,Obstetrics / Gynecology,0,1,1,2
+Gastroenterology,General Medicine,2,0,0,2
+General Medicine,Urology,0,1,0,1
+General Medicine,Ophthalmology,0,0,1,1
+General Medicine,ENT - Otolaryngology,0,0,1,1
+General Medicine,Hematology - Oncology,0,1,0,1
+Cardiovascular / Pulmonary,Hematology - Oncology,0,0,1,1
+Cardiovascular / Pulmonary,Orthopedic,1,0,0,1
+Gastroenterology,Orthopedic,1,0,0,1
+Gastroenterology,Urology,1,0,0,1
+Neurology,Hematology - Oncology,0,1,0,1
+Hematology - Oncology,Urology,1,0,0,1
+Hematology - Oncology,General Medicine,1,0,0,1
+Neurology,Urology,1,0,0,1
+Ophthalmology,ENT - Otolaryngology,1,0,0,1
+Obstetrics / Gynecology,Hematology - Oncology,1,0,0,1
+Urology,General Medicine,1,0,0,1
+Urology,Neurology,1,0,0,1

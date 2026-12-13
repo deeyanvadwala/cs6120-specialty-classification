@@ -2,6 +2,14 @@
   "model": "tfidf",
   "n_test": 265,
   "accuracy": 0.8377,
+  "accuracy_95ci": [
+    0.7887,
+    0.8831
+  ],
   "macro_f1": 0.821,
+  "macro_f1_95ci": [
+    0.7568,
+    0.8722
+  ],
   "invalid_predictions": 0
 }

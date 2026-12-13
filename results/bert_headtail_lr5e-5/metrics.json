@@ -2,6 +2,14 @@
   "model": "bert_headtail_lr5e-5",
   "n_test": 265,
   "accuracy": 0.8906,
+  "accuracy_95ci": [
+    0.8528,
+    0.9245
+  ],
   "macro_f1": 0.8934,
+  "macro_f1_95ci": [
+    0.8459,
+    0.9302
+  ],
   "invalid_predictions": 0
 }

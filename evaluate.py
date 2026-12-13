@@ -21,6 +21,7 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from sklearn.metrics import (
     ConfusionMatrixDisplay,
@@ -31,18 +32,33 @@ from sklearn.metrics import (
 )
 
 
+def bootstrap_ci(y_true, y_pred, labels, n=1000, seed=42):
+    # resample the test set with replacement and take the middle 95% of scores
+    rng = np.random.default_rng(seed)
+    y_true, y_pred = np.array(y_true), np.array(y_pred)
+    accs, f1s = [], []
+    for _ in range(n):
+        i = rng.integers(0, len(y_true), len(y_true))
+        accs.append(accuracy_score(y_true[i], y_pred[i]))
+        f1s.append(f1_score(y_true[i], y_pred[i], labels=labels, average="macro", zero_division=0))
+    return np.percentile(accs, [2.5, 97.5]).round(4).tolist(), np.percentile(f1s, [2.5, 97.5]).round(4).tolist()
+
+
 def evaluate(y_true, y_pred, labels, name, out_root="results"):
     out = os.path.join(out_root, name)
     os.makedirs(out, exist_ok=True)
 
     # Predictions outside the label list count as wrong
     invalid = sum(p not in labels for p in y_pred)
+    acc_ci, f1_ci = bootstrap_ci(y_true, y_pred, labels)
 
     metrics = {
         "model": name,
         "n_test": len(y_true),
         "accuracy": round(accuracy_score(y_true, y_pred), 4),
+        "accuracy_95ci": acc_ci,
         "macro_f1": round(f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0), 4),
+        "macro_f1_95ci": f1_ci,
         "invalid_predictions": invalid,
     }
     with open(os.path.join(out, "metrics.json"), "w") as f:

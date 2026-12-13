@@ -2,6 +2,14 @@
   "model": "qwen_lora_r16",
   "n_test": 265,
   "accuracy": 0.9283,
+  "accuracy_95ci": [
+    0.9019,
+    0.9585
+  ],
   "macro_f1": 0.9183,
+  "macro_f1_95ci": [
+    0.8709,
+    0.9521
+  ],
   "invalid_predictions": 0
 }

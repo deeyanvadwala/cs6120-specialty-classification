@@ -1,0 +1,11 @@
+label,train_n,test_n,tfidf,bert,qwen,group
+Cardiovascular / Pulmonary,240,52,0.86,0.932,0.914,common
+Orthopedic,215,47,0.925,0.948,1.0,common
+General Medicine,156,34,0.696,0.721,0.806,common
+Gastroenterology,140,30,0.909,0.951,0.967,common
+Neurology,124,27,0.776,0.857,0.889,common
+Urology,101,21,0.884,0.977,1.0,rare
+Obstetrics / Gynecology,99,21,0.872,0.93,0.955,rare
+ENT - Otolaryngology,62,13,0.833,1.0,0.963,rare
+Ophthalmology,56,12,0.957,1.0,0.889,rare
+Hematology - Oncology,41,8,0.5,0.75,0.8,rare
