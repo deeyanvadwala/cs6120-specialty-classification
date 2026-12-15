@@ -3,6 +3,7 @@
     python train_qwen_lora.py --quick       (small test run)
     python train_qwen_lora.py --rank 8
     python train_qwen_lora.py --rank 16
+    python train_qwen_lora.py --rank 16 --max_len 4096   (full notes, no truncation)
 """
 import argparse
 import json
@@ -138,7 +139,11 @@ def main():
     print(f"\nbest epoch {best_epoch}, val macro-f1 {best_f1:.4f}")
     model.load_state_dict(best_weights, strict=False)
 
-    run_name = f"qwen_lora_r{args.rank}" + ("_quick" if args.quick else "")
+    run_name = f"qwen_lora_r{args.rank}"
+    if args.max_len != 512:
+        run_name += f"_len{args.max_len}"
+    if args.quick:
+        run_name += "_quick"
     model.save_pretrained(f"checkpoints/{run_name}")
 
     os.makedirs("results", exist_ok=True)
