@@ -1,6 +1,6 @@
 # Specialty Classification from Medical Transcription
 
-CS6120 Natural Language Processing – Final Project (Project 32)
+CS6120 Natural Language Processing – Final Project (Project 111)
 Team: Deeyan Kartik Vadwala, Kenil Jitendrakumar Patel
 
 ## Goal
@@ -14,7 +14,7 @@ Predict the medical specialty of each note in the MTSamples dataset and compare:
 pip install -r requirements.txt
 ```
 The cleaned train/val/test splits (`data/train.csv`, `data/val.csv`, `data/test.csv`) and
-`data/labels.json` are included, so training, evaluation, the notebook and the demo work as is.
+`data/labels.json` are included, so no download is needed for training.
 The raw file is not included: to re-run the cleaning step, download `mtsamples.csv` from
 https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions and put it in `data/`.
 
@@ -23,7 +23,7 @@ https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions and put it in `da
 demo.py              Streamlit demo, run with: python demo.py
 scripts/             all code (cleaning, models, evaluation)
 data/                cleaned splits and labels.json (raw mtsamples.csv goes here, see Setup)
-checkpoints/         trained BERT and Qwen LoRA models used by the demo
+checkpoints/         trained models, created by the training scripts (not included, see below)
 results/<run>/       predictions, metrics, confusion matrix for each run
 results/tables/      comparison tables made by the notebook
 results/figures/     charts made by the notebook
@@ -43,7 +43,27 @@ python scripts/evaluate.py --preds results/qwen_lora_r16_len4096/test_preds.csv 
 jupyter nbconvert --to notebook --execute --inplace notebooks/results_analysis_main.ipynb
 python demo.py
 ```
-Training needs a GPU. The checkpoints are included, so the demo works without training.
+
+## Checkpoints (train your own)
+The trained models are not in the repository (the BERT model alone is 433 MB). Train them
+yourself on a GPU. We trained them in Google Colab on a T4 GPU (Runtime > Change runtime type > T4 GPU):
+```bash
+git clone https://github.com/deeyanvadwala/cs6120-specialty-classification.git
+cd cs6120-specialty-classification
+pip install -r requirements.txt
+python scripts/train_bert.py --truncation head_tail --lr 5e-5 --run_name bert_headtail_lr5e-5
+python scripts/train_qwen_lora.py --rank 16 --max_len 4096
+```
+In Colab, put `!` in front of each command (and use `%cd` instead of `cd`).
+This creates `checkpoints/bert_headtail_lr5e-5/` and `checkpoints/qwen_lora_r16_len4096/`.
+Copy both folders into `checkpoints/` in your local copy of the project (download them from
+Colab, or save them to Google Drive).
+
+What needs the checkpoints:
+- `demo.py`: TF-IDF works without them; Bio_ClinicalBERT and Qwen need their folder.
+- The notebook's token-count cells and the head-tail unit tests load the tokenizer from
+  `checkpoints/bert_headtail_lr5e-5/`.
+- Everything else in the notebook only reads `results/`, which is included.
 
 ## Unit tests
 ```bash
