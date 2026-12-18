@@ -1,6 +1,6 @@
 # Specialty Classification from Medical Transcription
 
-CS6120 Natural Language Processing – Final Project (Project 32)
+CS6120 Natural Language Processing – Final Project (Project 111)
 Team: Deeyan Kartik Vadwala, Kenil Jitendrakumar Patel
 
 ## Goal
