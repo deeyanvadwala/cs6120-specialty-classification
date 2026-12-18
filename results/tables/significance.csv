@@ -1,0 +1,4 @@
+comparison,only first right,only second right,macro-F1 difference,p_value,holm_p_value,significant (Holm p < 0.05)
+TF-IDF vs BERT,11,33,0.104,0.0013,0.0038,True
+TF-IDF vs Qwen,12,31,0.083,0.0054,0.0108,True
+BERT vs Qwen,13,10,-0.021,0.6776,0.6776,False

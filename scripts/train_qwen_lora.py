@@ -1,9 +1,13 @@
 """Fine-tune Qwen2.5-1.5B with LoRA for specialty classification.
 
-    python train_qwen_lora.py --quick       (small test run)
-    python train_qwen_lora.py --rank 8
-    python train_qwen_lora.py --rank 16
-    python train_qwen_lora.py --rank 16 --max_len 4096   (full notes, no truncation)
+Picks the best epoch using val macro-F1, saves predictions to results/<run_name>/
+and the LoRA weights to checkpoints/<run_name>/.
+
+Usage:
+    python scripts/train_qwen_lora.py --quick       (small test run)
+    python scripts/train_qwen_lora.py               (rank 8)
+    python scripts/train_qwen_lora.py --rank 16
+    python scripts/train_qwen_lora.py --rank 16 --max_len 4096   (full notes, no truncation)
 """
 import argparse
 import json
@@ -19,8 +23,12 @@ from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import DataLoader
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
+# Set the project folder as the working directory.
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 
 def get_loader(df, tokenizer, label2id, max_len, batch_size, shuffle):
+    """Tokenize the notes and return a DataLoader with per-batch padding."""
     enc = tokenizer(df["text"].tolist(), truncation=True, max_length=max_len)
     rows = [{"input_ids": ids, "attention_mask": mask, "labels": label2id[label]}
             for ids, mask, label in zip(enc["input_ids"], enc["attention_mask"], df["label"])]
@@ -31,6 +39,7 @@ def get_loader(df, tokenizer, label2id, max_len, batch_size, shuffle):
 
 @torch.no_grad()
 def get_predictions(model, loader, device):
+    """Run the model on a loader and return predicted label ids."""
     model.eval()
     preds = []
     for batch in loader:
@@ -42,6 +51,7 @@ def get_predictions(model, loader, device):
 
 
 def main():
+    """Train Qwen with LoRA, keep the best epoch, then save predictions and logs."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--model_name", default="Qwen/Qwen2.5-1.5B")
     parser.add_argument("--rank", type=int, default=8)
@@ -62,9 +72,11 @@ def main():
     train_df = pd.read_csv("data/train.csv")
     val_df = pd.read_csv("data/val.csv")
     test_df = pd.read_csv("data/test.csv")
-    labels = json.load(open("data/labels.json"))
+    with open("data/labels.json") as f:
+        labels = json.load(f)
     label2id = {label: i for i, label in enumerate(labels)}
 
+    # small run to check the code works
     if args.quick:
         train_df = train_df.sample(100, random_state=args.seed)
         val_df = val_df.sample(50, random_state=args.seed)
@@ -92,7 +104,7 @@ def main():
     model = get_peft_model(model, lora).to(device)
     model.print_trainable_parameters()
 
-    params = [p for p in model.parameters() if p.requires_grad]
+    params = [param for param in model.parameters() if param.requires_grad]
     optimizer = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.01)
     total_steps = len(train_loader) * args.epochs
     scheduler = get_linear_schedule_with_warmup(optimizer, int(0.1 * total_steps), total_steps)
@@ -110,6 +122,7 @@ def main():
             with torch.autocast("cuda", dtype=torch.float16):
                 loss = model(**batch).loss
 
+            # fp16 training: scale the loss, clip gradients, then step
             optimizer.zero_grad()
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
@@ -134,7 +147,8 @@ def main():
         # only LoRA and the head are trained, so those are the only weights worth keeping
         if f1 > best_f1:
             best_f1, best_epoch = f1, epoch
-            best_weights = {n: p.detach().cpu().clone() for n, p in model.named_parameters() if p.requires_grad}
+            best_weights = {name: param.detach().cpu().clone()
+                            for name, param in model.named_parameters() if param.requires_grad}
 
     print(f"\nbest epoch {best_epoch}, val macro-f1 {best_f1:.4f}")
     model.load_state_dict(best_weights, strict=False)
@@ -146,15 +160,15 @@ def main():
         run_name += "_quick"
     model.save_pretrained(f"checkpoints/{run_name}")
 
-    os.makedirs("results", exist_ok=True)
-    for name, df, loader in [("val_preds", val_df, val_loader), ("preds", test_df, test_loader)]:
+    os.makedirs(f"results/{run_name}", exist_ok=True)
+    for name, df, loader in [("val_preds", val_df, val_loader), ("test_preds", test_df, test_loader)]:
         pred = [labels[i] for i in get_predictions(model, loader, device)]
         pd.DataFrame({"id": df["id"], "label": df["label"], "pred": pred}) \
-            .to_csv(f"results/{run_name}_{name}.csv", index=False)
-    with open(f"results/{run_name}_train_log.json", "w") as f:
+            .to_csv(f"results/{run_name}/{name}.csv", index=False)
+    with open(f"results/{run_name}/train_log.json", "w") as f:
         json.dump({"settings": vars(args), "best_epoch": best_epoch, "history": history}, f, indent=2)
 
-    print(f"saved results/{run_name}_preds.csv")
+    print(f"saved results/{run_name}/")
 
 
 if __name__ == "__main__":

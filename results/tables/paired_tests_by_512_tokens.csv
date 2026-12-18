@@ -1,0 +1,11 @@
+group,comparison,only first right,only second right,p_value,same prediction
+fits in 512 BERT tokens,"BERT, first 512 vs BERT, head+tail",2,5,0.453,93.4%
+fits in 512 BERT tokens,"Qwen, first 512 vs Qwen, full note",6,2,0.289,92.5%
+fits in 512 BERT tokens,"BERT, head+tail vs Qwen, full note",9,3,0.146,88.7%
+fits in 512 BERT tokens,"TF-IDF vs BERT, head+tail",3,12,0.035,85.8%
+fits in 512 BERT tokens,"TF-IDF vs Qwen, full note",4,7,0.549,88.7%
+over 512 BERT tokens,"BERT, first 512 vs BERT, head+tail",6,6,1.0,91.2%
+over 512 BERT tokens,"Qwen, first 512 vs Qwen, full note",7,6,1.0,91.8%
+over 512 BERT tokens,"BERT, head+tail vs Qwen, full note",4,7,0.549,91.2%
+over 512 BERT tokens,"TF-IDF vs BERT, head+tail",8,21,0.024,81.1%
+over 512 BERT tokens,"TF-IDF vs Qwen, full note",8,24,0.007,79.9%

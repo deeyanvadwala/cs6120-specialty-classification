@@ -1,0 +1,10 @@
+,notes,share
+all three right,204,0.77
+all three wrong,6,0.023
+only TF-IDF right,5,0.019
+BERT and Qwen both right,231,0.872
+only BERT right (vs Qwen),13,0.049
+only Qwen right (vs BERT),10,0.038
+BERT and Qwen both wrong,11,0.042
+"BERT and Qwen wrong, same answer",8,0.03
+"BERT and Qwen wrong, different answers",3,0.011

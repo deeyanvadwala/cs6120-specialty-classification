@@ -14,37 +14,37 @@
     "run_name": "bert_headtail_lr5e-5",
     "quick": false
   },
-  "best_epoch": 4,
+  "best_epoch": 5,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 1.4684,
-      "val_accuracy": 0.8295,
-      "val_macro_f1": 0.7534
+      "train_loss": 1.4691,
+      "val_accuracy": 0.8258,
+      "val_macro_f1": 0.7552
     },
     {
       "epoch": 2,
-      "train_loss": 0.3988,
-      "val_accuracy": 0.8788,
-      "val_macro_f1": 0.8675
+      "train_loss": 0.3912,
+      "val_accuracy": 0.875,
+      "val_macro_f1": 0.8637
     },
     {
       "epoch": 3,
-      "train_loss": 0.2019,
-      "val_accuracy": 0.8598,
-      "val_macro_f1": 0.8593
+      "train_loss": 0.2014,
+      "val_accuracy": 0.8674,
+      "val_macro_f1": 0.8623
     },
     {
       "epoch": 4,
-      "train_loss": 0.066,
-      "val_accuracy": 0.9053,
-      "val_macro_f1": 0.9038
+      "train_loss": 0.0698,
+      "val_accuracy": 0.8902,
+      "val_macro_f1": 0.8871
     },
     {
       "epoch": 5,
-      "train_loss": 0.0286,
-      "val_accuracy": 0.9015,
-      "val_macro_f1": 0.8969
+      "train_loss": 0.0346,
+      "val_accuracy": 0.8977,
+      "val_macro_f1": 0.8921
     }
   ]
 }

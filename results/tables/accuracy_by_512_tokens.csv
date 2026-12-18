@@ -1,0 +1,11 @@
+group,notes,setup,correct,accuracy,macro_f1
+fits in 512 BERT tokens,106,TF-IDF,93,0.877,0.85
+fits in 512 BERT tokens,106,"BERT, first 512",99,0.934,0.919
+fits in 512 BERT tokens,106,"BERT, head+tail",102,0.962,0.96
+fits in 512 BERT tokens,106,"Qwen, first 512",100,0.943,0.933
+fits in 512 BERT tokens,106,"Qwen, full note",96,0.906,0.885
+over 512 BERT tokens,159,TF-IDF,129,0.811,0.799
+over 512 BERT tokens,159,"BERT, first 512",142,0.893,0.898
+over 512 BERT tokens,159,"BERT, head+tail",142,0.893,0.894
+over 512 BERT tokens,159,"Qwen, first 512",146,0.918,0.907
+over 512 BERT tokens,159,"Qwen, full note",145,0.912,0.922

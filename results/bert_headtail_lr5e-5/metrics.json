@@ -1,15 +1,15 @@
 {
   "model": "bert_headtail_lr5e-5",
   "n_test": 265,
-  "accuracy": 0.8906,
+  "accuracy": 0.9208,
   "accuracy_95ci": [
-    0.8528,
-    0.9245
+    0.883,
+    0.9509
   ],
-  "macro_f1": 0.8934,
+  "macro_f1": 0.9246,
   "macro_f1_95ci": [
-    0.8459,
-    0.9302
+    0.8858,
+    0.9544
   ],
   "invalid_predictions": 0
 }

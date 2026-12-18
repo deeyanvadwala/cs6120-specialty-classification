@@ -1,25 +1,18 @@
-"""Step 7: Shared evaluation so every model is scored the same way.
-
-Every model must save its test predictions as a CSV with two columns:
-    label  (the true specialty)
-    pred   (the model's predicted specialty)
-Rows must be in the same order as data/test.csv.
+"""Score a model's test predictions the same way for every model.
 
 Usage:
-    python evaluate.py --preds results/tfidf_preds.csv --name tfidf
-    python evaluate.py --preds results/bert_preds.csv  --name bert
+    python scripts/evaluate.py --preds results/tfidf/test_preds.csv --name tfidf
+    python scripts/evaluate.py --preds results/bert_headtail_lr5e-5/test_preds.csv --name bert_headtail_lr5e-5
+    python scripts/evaluate.py --preds results/qwen_lora_r16_len4096/test_preds.csv --name qwen_lora_r16_len4096
 
-Outputs in results/<name>/:
-    metrics.json          accuracy and macro-F1
-    per_class_report.csv  precision, recall, F1, support per specialty
-    confusion_matrix.png  normalized confusion matrix
+Saves metrics.json, per_class_report.csv and confusion_matrix.png to results/<name>/.
 """
 import argparse
 import json
 import os
 
 import matplotlib
-matplotlib.use("Agg")
+matplotlib.use("Agg")  # save plots to files 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -31,24 +24,29 @@ from sklearn.metrics import (
     f1_score,
 )
 
+# Set the project folder as the working directory.
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 
 def bootstrap_ci(y_true, y_pred, labels, n=1000, seed=42):
-    # resample the test set with replacement and take the middle 95% of scores
+    """ Calculate 95% confidence intervals using bootstrap resampling."""
     rng = np.random.default_rng(seed)
     y_true, y_pred = np.array(y_true), np.array(y_pred)
     accs, f1s = [], []
     for _ in range(n):
-        i = rng.integers(0, len(y_true), len(y_true))
-        accs.append(accuracy_score(y_true[i], y_pred[i]))
-        f1s.append(f1_score(y_true[i], y_pred[i], labels=labels, average="macro", zero_division=0))
+        # Sample test examples with replacement to estimate metric uncertainty.
+        idx = rng.integers(0, len(y_true), len(y_true))
+        accs.append(accuracy_score(y_true[idx], y_pred[idx]))
+        f1s.append(f1_score(y_true[idx], y_pred[idx], labels=labels, average="macro", zero_division=0))
     return np.percentile(accs, [2.5, 97.5]).round(4).tolist(), np.percentile(f1s, [2.5, 97.5]).round(4).tolist()
 
 
 def evaluate(y_true, y_pred, labels, name, out_root="results"):
+    """Compute the metrics, per-class report and confusion matrix and save them."""
     out = os.path.join(out_root, name)
     os.makedirs(out, exist_ok=True)
 
-    # Predictions outside the label list count as wrong
+    # Count predictions outside the known labels as invalid.
     invalid = sum(p not in labels for p in y_pred)
     acc_ci, f1_ci = bootstrap_ci(y_true, y_pred, labels)
 
@@ -70,6 +68,7 @@ def evaluate(y_true, y_pred, labels, name, out_root="results"):
     per_class = pd.DataFrame(report).T.loc[labels].round(3)
     per_class.to_csv(os.path.join(out, "per_class_report.csv"))
 
+    # Normalize each row to show the proportion of predictions per true class.
     cm = confusion_matrix(y_true, y_pred, labels=labels, normalize="true")
     size = max(8, len(labels) * 0.7)
     fig, ax = plt.subplots(figsize=(size, size))
@@ -87,6 +86,7 @@ def evaluate(y_true, y_pred, labels, name, out_root="results"):
 
 
 def main():
+    """Read a predictions CSV (columns: label, pred) and evaluate it."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--preds", required=True, help="CSV with columns: label, pred")
     parser.add_argument("--name", required=True, help="Model name, e.g. tfidf, bert, qwen_lora")

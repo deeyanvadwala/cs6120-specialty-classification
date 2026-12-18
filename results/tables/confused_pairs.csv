@@ -1,0 +1,31 @@
+gold,predicted,TF-IDF,BERT,Qwen,total
+Cardiovascular / Pulmonary,General Medicine,8,4,3,15
+Neurology,General Medicine,5,2,4,11
+Hematology - Oncology,Cardiovascular / Pulmonary,3,0,2,5
+General Medicine,Gastroenterology,0,2,3,5
+Obstetrics / Gynecology,General Medicine,3,1,0,4
+Orthopedic,General Medicine,3,1,0,4
+Gastroenterology,General Medicine,2,2,0,4
+General Medicine,Cardiovascular / Pulmonary,1,1,2,4
+General Medicine,Obstetrics / Gynecology,0,1,3,4
+ENT - Otolaryngology,General Medicine,3,0,0,3
+Gastroenterology,Obstetrics / Gynecology,1,1,1,3
+General Medicine,Neurology,1,1,1,3
+Neurology,Hematology - Oncology,0,2,1,3
+Gastroenterology,Urology,1,0,1,2
+Neurology,Orthopedic,1,0,1,2
+General Medicine,Urology,0,1,1,2
+Cardiovascular / Pulmonary,Orthopedic,1,0,0,1
+Gastroenterology,Orthopedic,1,0,0,1
+Hematology - Oncology,General Medicine,1,0,0,1
+Hematology - Oncology,Urology,1,0,0,1
+Neurology,Cardiovascular / Pulmonary,1,0,0,1
+Neurology,Urology,1,0,0,1
+Obstetrics / Gynecology,Hematology - Oncology,1,0,0,1
+Ophthalmology,ENT - Otolaryngology,1,0,0,1
+Orthopedic,Neurology,1,0,0,1
+Urology,General Medicine,1,0,0,1
+Urology,Neurology,1,0,0,1
+Cardiovascular / Pulmonary,Hematology - Oncology,0,1,0,1
+General Medicine,Orthopedic,0,1,0,1
+Neurology,Ophthalmology,0,0,1,1

@@ -3,7 +3,7 @@ id,label,pred
 2970,Neurology,Neurology
 23,Urology,Urology
 55,Urology,Urology
-2530,Obstetrics / Gynecology,Obstetrics / Gynecology
+2530,Obstetrics / Gynecology,General Medicine
 3637,Gastroenterology,Gastroenterology
 2627,Obstetrics / Gynecology,Obstetrics / Gynecology
 2615,Obstetrics / Gynecology,Obstetrics / Gynecology
@@ -11,10 +11,10 @@ id,label,pred
 2240,Orthopedic,Orthopedic
 126,Urology,Urology
 4944,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
-4875,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
+4875,Cardiovascular / Pulmonary,General Medicine
 3235,General Medicine,General Medicine
 158,Urology,Urology
-3535,Gastroenterology,Gastroenterology
+3535,Gastroenterology,General Medicine
 2386,Ophthalmology,Ophthalmology
 74,Urology,Urology
 2542,Obstetrics / Gynecology,Obstetrics / Gynecology
@@ -45,7 +45,7 @@ id,label,pred
 3508,Gastroenterology,Gastroenterology
 4814,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 3680,Gastroenterology,Gastroenterology
-4902,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
+4902,Cardiovascular / Pulmonary,General Medicine
 2177,Orthopedic,General Medicine
 4657,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 3276,General Medicine,General Medicine
@@ -63,19 +63,19 @@ id,label,pred
 176,Urology,Urology
 2157,Orthopedic,Orthopedic
 3128,Hematology - Oncology,Hematology - Oncology
-4973,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
+4973,Cardiovascular / Pulmonary,General Medicine
 2519,Obstetrics / Gynecology,Obstetrics / Gynecology
-3363,General Medicine,Ophthalmology
-3222,General Medicine,Hematology - Oncology
+3363,General Medicine,Neurology
+3222,General Medicine,Orthopedic
 164,Urology,Urology
 4619,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 44,Urology,Urology
 2092,Orthopedic,Orthopedic
 2395,Ophthalmology,Ophthalmology
 3503,Gastroenterology,Gastroenterology
-2210,Orthopedic,Orthopedic
+2210,Orthopedic,General Medicine
 3702,ENT - Otolaryngology,ENT - Otolaryngology
-2756,Neurology,General Medicine
+2756,Neurology,Cardiovascular / Pulmonary
 3713,ENT - Otolaryngology,ENT - Otolaryngology
 4617,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 2304,Orthopedic,Orthopedic
@@ -97,8 +97,8 @@ id,label,pred
 3553,Gastroenterology,Gastroenterology
 4975,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 4842,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
-3755,ENT - Otolaryngology,ENT - Otolaryngology
-2544,Obstetrics / Gynecology,Obstetrics / Gynecology
+3755,ENT - Otolaryngology,General Medicine
+2544,Obstetrics / Gynecology,Orthopedic
 4775,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 4620,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 4971,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
@@ -107,13 +107,13 @@ id,label,pred
 3409,General Medicine,General Medicine
 4786,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 2583,Obstetrics / Gynecology,Obstetrics / Gynecology
-4832,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
+4832,Cardiovascular / Pulmonary,General Medicine
 123,Urology,Urology
 2402,Ophthalmology,Ophthalmology
 2264,Orthopedic,Orthopedic
-2100,Orthopedic,ENT - Otolaryngology
+2100,Orthopedic,Orthopedic
 2508,Obstetrics / Gynecology,Obstetrics / Gynecology
-3617,Gastroenterology,Gastroenterology
+3617,Gastroenterology,General Medicine
 3622,Gastroenterology,Gastroenterology
 2029,Orthopedic,Orthopedic
 4638,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
@@ -126,10 +126,10 @@ id,label,pred
 4781,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 2368,Ophthalmology,Ophthalmology
 4924,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
-4867,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
+4867,Cardiovascular / Pulmonary,General Medicine
 3752,ENT - Otolaryngology,ENT - Otolaryngology
 2043,Orthopedic,Orthopedic
-3471,Gastroenterology,Gastroenterology
+3471,Gastroenterology,General Medicine
 3165,Hematology - Oncology,Hematology - Oncology
 4644,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 2281,Orthopedic,Orthopedic
@@ -142,7 +142,7 @@ id,label,pred
 2076,Orthopedic,Orthopedic
 112,Urology,Urology
 3562,Gastroenterology,Gastroenterology
-3371,General Medicine,Cardiovascular / Pulmonary
+3371,General Medicine,General Medicine
 137,Urology,Urology
 3674,Gastroenterology,Gastroenterology
 2291,Orthopedic,Orthopedic
@@ -163,23 +163,23 @@ id,label,pred
 2290,Orthopedic,Orthopedic
 4925,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 2799,Neurology,Neurology
-3485,Gastroenterology,Gastroenterology
+3485,Gastroenterology,General Medicine
 2441,Ophthalmology,Ophthalmology
 155,Urology,Urology
 2877,Neurology,Neurology
-2271,Orthopedic,Orthopedic
+2271,Orthopedic,General Medicine
 2797,Neurology,Neurology
-3151,Hematology - Oncology,Hematology - Oncology
+3151,Hematology - Oncology,General Medicine
 3423,General Medicine,General Medicine
 2902,Neurology,Neurology
-2645,Obstetrics / Gynecology,Obstetrics / Gynecology
+2645,Obstetrics / Gynecology,Urology
 4718,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
-19,General Medicine,Cardiovascular / Pulmonary
+19,General Medicine,General Medicine
 4883,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 3715,ENT - Otolaryngology,Cardiovascular / Pulmonary
 2169,Orthopedic,General Medicine
 2350,Orthopedic,Orthopedic
-3696,ENT - Otolaryngology,Cardiovascular / Pulmonary
+3696,ENT - Otolaryngology,ENT - Otolaryngology
 3327,General Medicine,General Medicine
 2523,Obstetrics / Gynecology,Obstetrics / Gynecology
 4713,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
@@ -187,15 +187,15 @@ id,label,pred
 2337,Orthopedic,Orthopedic
 3654,Gastroenterology,Gastroenterology
 3364,General Medicine,General Medicine
-2765,Neurology,Neurology
+2765,Neurology,Cardiovascular / Pulmonary
 3303,General Medicine,General Medicine
 3603,Gastroenterology,Gastroenterology
 3709,ENT - Otolaryngology,ENT - Otolaryngology
-3161,Hematology - Oncology,Hematology - Oncology
-4889,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
+3161,Hematology - Oncology,General Medicine
+4889,Cardiovascular / Pulmonary,General Medicine
 4661,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
-3455,Gastroenterology,Gastroenterology
-2851,Neurology,Neurology
+3455,Gastroenterology,General Medicine
+2851,Neurology,General Medicine
 2403,Ophthalmology,Ophthalmology
 2882,Neurology,Orthopedic
 3241,General Medicine,General Medicine
@@ -225,31 +225,31 @@ id,label,pred
 2188,Orthopedic,Orthopedic
 4846,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 3257,General Medicine,General Medicine
-2643,Obstetrics / Gynecology,Obstetrics / Gynecology
+2643,Obstetrics / Gynecology,General Medicine
 2248,Orthopedic,Orthopedic
 2438,Ophthalmology,Ophthalmology
 2932,Neurology,Neurology
 2328,Orthopedic,Orthopedic
 3323,General Medicine,General Medicine
-2876,Neurology,Cardiovascular / Pulmonary
+2876,Neurology,Hematology - Oncology
 2172,Orthopedic,Orthopedic
 4648,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 2140,Orthopedic,Orthopedic
-2558,Obstetrics / Gynecology,Obstetrics / Gynecology
+2558,Obstetrics / Gynecology,General Medicine
 3443,General Medicine,General Medicine
 2848,Neurology,Neurology
 3548,Gastroenterology,Gastroenterology
 2259,Orthopedic,Neurology
-3340,General Medicine,Gastroenterology
-3732,ENT - Otolaryngology,ENT - Otolaryngology
+3340,General Medicine,General Medicine
+3732,ENT - Otolaryngology,Orthopedic
 2404,Ophthalmology,Ophthalmology
 3150,Hematology - Oncology,Hematology - Oncology
-3299,General Medicine,Cardiovascular / Pulmonary
+3299,General Medicine,General Medicine
 3375,General Medicine,General Medicine
-2796,Neurology,General Medicine
+2796,Neurology,Neurology
 134,Urology,Urology
 2038,Orthopedic,Orthopedic
-2856,Neurology,Orthopedic
+2856,Neurology,Neurology
 3620,Gastroenterology,Gastroenterology
 4940,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 3569,Gastroenterology,Cardiovascular / Pulmonary
@@ -257,9 +257,9 @@ id,label,pred
 2066,Orthopedic,Orthopedic
 4776,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 2020,Orthopedic,Orthopedic
-32,Urology,Urology
-3362,General Medicine,ENT - Otolaryngology
+32,Urology,General Medicine
+3362,General Medicine,General Medicine
 4758,Cardiovascular / Pulmonary,General Medicine
-4757,Cardiovascular / Pulmonary,General Medicine
+4757,Cardiovascular / Pulmonary,Gastroenterology
 4818,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary
 2513,Obstetrics / Gynecology,Obstetrics / Gynecology

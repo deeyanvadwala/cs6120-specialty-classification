@@ -1,11 +1,14 @@
 """Fine-tune Bio_ClinicalBERT for specialty classification.
 
 Trains on data/train.csv, picks the best epoch using val macro-F1, then
-predicts data/test.csv and saves results/<run_name>_preds.csv for evaluate.py.
+predicts data/test.csv and saves the predictions to results/<run_name>/ for evaluate.py.
+The best model is saved to checkpoints/<run_name>/.
 
-    python train_bert.py --quick     (small test run)
-    python train_bert.py
-    python train_bert.py --truncation head_tail --run_name bert_headtail
+Usage:
+    python scripts/train_bert.py --quick     (small test run)
+    python scripts/train_bert.py
+    python scripts/train_bert.py --truncation head_tail --run_name bert_headtail
+    python scripts/train_bert.py --truncation head_tail --lr 5e-5 --run_name bert_headtail_lr5e-5   
 """
 import argparse
 import json
@@ -24,8 +27,12 @@ from transformers import (
     get_linear_schedule_with_warmup,
 )
 
+# Set the project folder as the working directory.
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 
 def set_seed(seed):
+    """Fix all random seeds so runs can be repeated."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -33,8 +40,8 @@ def set_seed(seed):
 
 
 def head_tail_encode(texts, tokenizer, max_len, head_tokens):
+    """Tokenize notes, keeping the first head_tokens and the last tokens of long notes."""
     # keep the start and the end of long notes and drop the middle
-    # (head 128 + tail 382 worked best in Sun et al. 2019)
     keep = max_len - 2  # room for [CLS] and [SEP]
     encodings = {"input_ids": [], "token_type_ids": [], "attention_mask": []}
     for text in texts:
@@ -49,7 +56,10 @@ def head_tail_encode(texts, tokenizer, max_len, head_tokens):
 
 
 class NotesDataset(Dataset):
+    """Tokenized notes and label ids for the DataLoader."""
+
     def __init__(self, texts, label_ids, tokenizer, max_len, truncation="head", head_tokens=128):
+        """Tokenize all notes once, either cutting the end (head) or the middle (head_tail)."""
         if truncation == "head":
             # notes longer than max_len get cut off at the end
             self.encodings = tokenizer(texts, truncation=True, max_length=max_len)
@@ -58,23 +68,27 @@ class NotesDataset(Dataset):
         self.label_ids = label_ids
 
     def __len__(self):
+        """Number of notes."""
         return len(self.label_ids)
 
-    def __getitem__(self, i):
-        item = {key: self.encodings[key][i] for key in self.encodings}
-        item["labels"] = self.label_ids[i]
+    def __getitem__(self, idx):
+        """Return one note's token ids, attention mask and label."""
+        item = {key: self.encodings[key][idx] for key in self.encodings}
+        item["labels"] = self.label_ids[idx]
         return item
 
 
 def make_loader(dataset, tokenizer, batch_size, shuffle):
-    # pad each batch to its longest note instead of always 512
+    """Return a DataLoader that pads each batch to its longest note instead of always 512."""
     def collate(batch):
+        """Pad the notes in one batch to the same length."""
         return tokenizer.pad(batch, return_tensors="pt")
 
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, collate_fn=collate)
 
 
 def predict(model, loader, device):
+    """Run the model on a loader and return predicted label ids."""
     model.eval()
     preds = []
     with torch.no_grad():
@@ -87,6 +101,7 @@ def predict(model, loader, device):
 
 
 def train_one_epoch(model, loader, optimizer, scheduler, scaler, device):
+    """Train for one epoch and return the average loss."""
     model.train()
     total_loss = 0.0
     for step, batch in enumerate(loader):
@@ -96,6 +111,7 @@ def train_one_epoch(model, loader, optimizer, scheduler, scaler, device):
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             loss = model(**batch).loss
 
+        # fp16 training: scale the loss, clip gradients, then step
         optimizer.zero_grad()
         scaler.scale(loss).backward()
         scaler.unscale_(optimizer)
@@ -112,6 +128,7 @@ def train_one_epoch(model, loader, optimizer, scheduler, scaler, device):
 
 
 def main():
+    """Train BERT, keep the best epoch, then save predictions and logs."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--model_name", default="emilyalsentzer/Bio_ClinicalBERT")
     parser.add_argument("--data_dir", default="data")
@@ -139,6 +156,7 @@ def main():
     with open(os.path.join(args.data_dir, "labels.json")) as f:
         labels = json.load(f)
 
+    # small run to check the code works
     if args.quick:
         train_df = train_df.sample(64, random_state=args.seed)
         val_df = val_df.sample(32, random_state=args.seed)
@@ -151,6 +169,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(args.model_name)
 
     def build(df):
+        """Turn a dataframe into a NotesDataset."""
         texts = df["text"].astype(str).tolist()
         label_ids = df["label"].map(label2id).tolist()
         return NotesDataset(texts, label_ids, tokenizer, args.max_len, args.truncation, args.head_tokens)
@@ -214,16 +233,16 @@ def main():
     val_pred = [id2label[i] for i in predict(model, val_loader, device)]
     test_pred = [id2label[i] for i in predict(model, test_loader, device)]
 
-    os.makedirs("results", exist_ok=True)
+    os.makedirs(f"results/{args.run_name}", exist_ok=True)
     val_out = pd.DataFrame({"id": val_df["id"], "label": val_df["label"], "pred": val_pred})
-    val_out.to_csv(f"results/{args.run_name}_val_preds.csv", index=False)
+    val_out.to_csv(f"results/{args.run_name}/val_preds.csv", index=False)
     test_out = pd.DataFrame({"id": test_df["id"], "label": test_df["label"], "pred": test_pred})
-    test_out.to_csv(f"results/{args.run_name}_preds.csv", index=False)
+    test_out.to_csv(f"results/{args.run_name}/test_preds.csv", index=False)
 
-    with open(f"results/{args.run_name}_train_log.json", "w") as f:
+    with open(f"results/{args.run_name}/train_log.json", "w") as f:
         json.dump({"settings": vars(args), "best_epoch": best_epoch, "history": history}, f, indent=2)
 
-    print(f"saved results/{args.run_name}_preds.csv")
+    print(f"saved results/{args.run_name}/")
 
 
 if __name__ == "__main__":

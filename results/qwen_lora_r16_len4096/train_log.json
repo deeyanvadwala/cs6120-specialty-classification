@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "model_name": "Qwen/Qwen2.5-1.5B",
+    "rank": 16,
+    "lr": 0.0002,
+    "epochs": 3,
+    "batch_size": 4,
+    "max_len": 4096,
+    "seed": 42,
+    "quick": false
+  },
+  "best_epoch": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.3302,
+      "val_accuracy": 0.8485,
+      "val_macro_f1": 0.8286
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2918,
+      "val_accuracy": 0.9167,
+      "val_macro_f1": 0.9122
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0629,
+      "val_accuracy": 0.9129,
+      "val_macro_f1": 0.9109
+    }
+  ]
+}

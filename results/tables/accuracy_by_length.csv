@@ -1,0 +1,4 @@
+text,"BERT, first 512","BERT, head+tail","Qwen, first 512","Qwen, full note",notes
+up to 380 words,0.934,0.959,0.934,0.901,121
+381-760 words,0.881,0.851,0.911,0.891,101
+over 760 words,0.907,0.977,0.953,0.977,43

@@ -1,0 +1,4 @@
+,errors,involving General Medicine,share
+TF-IDF,43,28,65.1%
+BERT,21,17,81.0%
+Qwen,24,17,70.8%

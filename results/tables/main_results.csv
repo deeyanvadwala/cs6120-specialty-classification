@@ -1,0 +1,4 @@
+model,run,accuracy,acc_low,acc_high,macro_precision,macro_recall,macro_f1,f1_low,f1_high,errors
+TF-IDF,tfidf,0.8377,0.7887,0.8831,0.871,0.8,0.821,0.7568,0.8722,43
+BERT,bert_headtail_lr5e-5,0.9208,0.883,0.9509,0.917,0.938,0.9246,0.8858,0.9544,21
+Qwen,qwen_lora_r16_len4096,0.9094,0.8755,0.9434,0.907,0.907,0.904,0.8583,0.9389,24

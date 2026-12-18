@@ -1,0 +1,3 @@
+,TF-IDF,BERT,Qwen,BERT gain,Qwen gain
+common (>= 120 train notes),0.833,0.899,0.883,0.066,0.05
+rare (< 120 train notes),0.809,0.95,0.926,0.141,0.116

@@ -1,0 +1,15 @@
+{
+  "model": "qwen_lora_r16_len4096",
+  "n_test": 265,
+  "accuracy": 0.9094,
+  "accuracy_95ci": [
+    0.8755,
+    0.9434
+  ],
+  "macro_f1": 0.904,
+  "macro_f1_95ci": [
+    0.8583,
+    0.9389
+  ],
+  "invalid_predictions": 0
+}
