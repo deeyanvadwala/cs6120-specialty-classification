@@ -27,7 +27,7 @@ checkpoints/         trained models, created by the training scripts (not includ
 results/<run>/       predictions, metrics, confusion matrix for each run
 results/tables/      comparison tables made by the notebook
 results/figures/     charts made by the notebook
-notebooks/           results_analysis_main.ipynb (all results and analysis)
+notebooks/           results_analysis.ipynb (all results and analysis)
 tests/               unit tests (test_project.py)
 ```
 
@@ -40,7 +40,7 @@ python scripts/train_bert.py --truncation head_tail --lr 5e-5 --run_name bert_he
 python scripts/evaluate.py --preds results/bert_headtail_lr5e-5/test_preds.csv --name bert_headtail_lr5e-5
 python scripts/train_qwen_lora.py --rank 16 --max_len 4096
 python scripts/evaluate.py --preds results/qwen_lora_r16_len4096/test_preds.csv --name qwen_lora_r16_len4096
-jupyter nbconvert --to notebook --execute --inplace notebooks/results_analysis_main.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/results_analysis.ipynb
 python demo.py
 ```
 
